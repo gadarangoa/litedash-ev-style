@@ -50,16 +50,17 @@ import com.irvingguerra.litedash.core.ui.blockTouches
 /** Secciones de Ajustes en el orden del menú: cada cosa vive en un solo lugar. */
 enum class SettingsSection(val title: Int) {
     CAR(R.string.your_car), APPEARANCE(R.string.appearance), APPS(R.string.apps_section), WORKSHOP(R.string.workshop),
-    TIRES(R.string.tires), WHEEL(R.string.wheel), MODULES(R.string.modules), PHONE(R.string.phone_section), SYSTEM(R.string.about_help),
+    TIRES(R.string.tires), PICO_PLACA(R.string.module_pico_placa), WHEEL(R.string.wheel), MODULES(R.string.modules), PHONE(R.string.phone_section), SYSTEM(R.string.about_help),
 }
 
 /**
- * Las secciones de un módulo apagado no salen en el menú (Taller sin OBD, Llantas sin fuente);
+ * Las secciones de un módulo apagado no salen en el menú (Taller sin OBD, Llantas sin fuente, Pico y placa apagado);
  * la que ya está abierta sí (al prender Llantas se entra a elegir su fuente).
  */
 private fun SettingsSection.shown(d: Dependencies, current: SettingsSection) = this == current || when (this) {
     SettingsSection.WORKSHOP -> d.obdModule
     SettingsSection.TIRES -> d.hasTpmsSource
+    SettingsSection.PICO_PLACA -> d.prefs.picoPlacaModule
     else -> true
 }
 
@@ -70,6 +71,7 @@ private fun SettingsSection.icon() = when (this) {
     SettingsSection.WHEEL -> Icons.wheel
     SettingsSection.WORKSHOP -> Icons.engine
     SettingsSection.TIRES -> Icons.tire
+    SettingsSection.PICO_PLACA -> Icons.plate
     SettingsSection.PHONE -> Icons.phone
     SettingsSection.MODULES -> Icons.settings
     SettingsSection.SYSTEM -> Icons.info
@@ -142,6 +144,7 @@ fun SettingsPanel(
                         // Con el OBD apagado el escáner ni se crea.
                         SettingsSection.WORKSHOP -> if (d.obdModule) Workshop(d, onTires)
                         SettingsSection.TIRES -> TiresSettings(d)
+                        SettingsSection.PICO_PLACA -> PicoYPlacaSettings(d)
                         SettingsSection.MODULES -> Modules(d, revision, open = { section = it })
                         SettingsSection.PHONE -> PhoneSettings(d)
                         SettingsSection.SYSTEM -> SystemSettings(d)

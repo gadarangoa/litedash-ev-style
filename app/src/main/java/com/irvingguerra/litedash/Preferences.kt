@@ -21,6 +21,7 @@ import com.irvingguerra.litedash.feature.dashboard.DashboardStore
 import com.irvingguerra.litedash.feature.dashboard.Tile
 import com.irvingguerra.litedash.feature.dashboard.TileTypes
 import com.irvingguerra.litedash.feature.map.MapLook
+import com.irvingguerra.litedash.feature.picoyplaca.PicoYPlacaRules
 import java.util.Locale
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
@@ -117,6 +118,12 @@ internal object PrefKeys {
     const val OBD_MODULE = "obd_module"
     const val SPEED_UNITS = "speed_units"
     const val TEMP_UNITS = "temp_units"
+    /** Boolean; el módulo Pico y placa (apagado de fábrica). */
+    const val PICO_PLACA_MODULE = "pico_placa_module"
+    /** Tu placa, como la escribiste (normalizada). */
+    const val PICO_PLACA_PLATE = "pico_placa_plate"
+    /** Las reglas editadas (PicoYPlacaRules.encode); sin guardar = la norma de Bogotá. */
+    const val PICO_PLACA_RULES = "pico_placa_rules"
 }
 
 /** Las llantas sobre la pieza del auto: pastillas en las ruedas, en las esquinas o nada. */
@@ -731,6 +738,15 @@ class Preferences(context: Context) {
 
     /** Aviso arriba del inicio cuando una llanta tiene problema. */
     var tiresBanner by bool(PrefKeys.TIRES_BANNER, true)
+
+    /** El módulo Pico y placa: apagado no se calcula ni se muestra nada. */
+    var picoPlacaModule by bool(PrefKeys.PICO_PLACA_MODULE, false)
+
+    /** Tu placa (null = sin poner). */
+    var picoPlacaPlate by string(PrefKeys.PICO_PLACA_PLATE)
+
+    /** Las reglas del pico y placa; sin editar, la norma de Bogotá. */
+    var picoPlacaRules by mapped(PrefKeys.PICO_PLACA_RULES, PicoYPlacaRules::decode) { it.encode() }
 
     /** Velocidad y distancia: automático (según idioma y región), km o millas. */
     var speedUnits by mapped(PrefKeys.SPEED_UNITS, SpeedUnits::fromStored) { it.stored }

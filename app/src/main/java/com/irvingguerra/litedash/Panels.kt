@@ -291,7 +291,7 @@ private enum class AddGroup(val title: Int, val types: List<String>) {
     CAR(R.string.add_group_car, listOf(TileTypes.CAR, TileTypes.ROAD, TileTypes.IMAGE, TileTypes.SPEEDOMETER, TileTypes.GAUGE, TileTypes.TIRES, TileTypes.WORKSHOP, TileTypes.TRIP)),
     MEDIA(R.string.add_group_media, listOf(TileTypes.MUSIC, TileTypes.RADIO)),
     ROAD(R.string.add_group_nav, listOf(TileTypes.MAP, TileTypes.PROJECTION, TileTypes.PHONE)),
-    INFO(R.string.add_group_info, listOf(TileTypes.CLOCK, TileTypes.WEATHER)),
+    INFO(R.string.add_group_info, listOf(TileTypes.CLOCK, TileTypes.WEATHER, TileTypes.PICO_PLACA)),
     APPS(R.string.add_group_apps, listOf(TileTypes.APP)),
 }
 
@@ -379,6 +379,7 @@ internal fun iconOf(type: String) = when (type) {
     TileTypes.WORKSHOP -> Icons.engine
     TileTypes.PROJECTION -> Icons.phoneCar
     TileTypes.TIRES -> Icons.tire
+    TileTypes.PICO_PLACA -> Icons.plate
     else -> Icons.apps
 }
 

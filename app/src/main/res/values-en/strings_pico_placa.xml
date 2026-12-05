@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_pico_placa">Pico y placa</string>
+    <string name="tile_pico_placa">Pico y placa</string>
+    <string name="tile_pico_placa_help">Whether your plate can drive in Bogotá today, and when</string>
+    <string name="pico_placa_set_plate">Tap to set your plate</string>
+    <string name="pico_placa_free_today">You can drive today</string>
+    <string name="pico_placa_no_rule_day">No restriction today</string>
+    <string name="pico_placa_holiday">Holiday: no restriction</string>
+    <string name="pico_placa_next">Next restriction: %1$s</string>
+    <string name="pico_placa_today_later">Restricted today</string>
+    <string name="pico_placa_hours">From %1$s to %2$s</string>
+    <string name="pico_placa_active">Restricted now</string>
+    <string name="pico_placa_until">Do not drive until %1$s</string>
+    <string name="pico_placa_ended">You can drive now</string>
+    <string name="pico_placa_ended_at">The restriction ended at %1$s</string>
+    <string name="pico_placa_plate">Your plate</string>
+    <string name="pico_placa_plate_hint">ABC123</string>
+    <string name="pico_placa_plate_help">Only the last digit counts. Rules for private vehicles in Bogotá.</string>
+    <string name="pico_placa_plate_invalid">The plate must end in a digit</string>
+    <string name="pico_placa_today">Today</string>
+    <string name="pico_placa_rules">Rules</string>
+    <string name="pico_placa_rules_help">They come with Bogotá\'s December 2026 rule: Monday to Friday from 6:00 a.m. to 9:00 p.m., not on holidays. If the city changes it, adjust it here.</string>
+    <string name="pico_placa_start">Starts</string>
+    <string name="pico_placa_end">Ends</string>
+    <string name="pico_placa_days">Days with restriction</string>
+    <string name="pico_placa_odd_digits">On odd days, plates ending in these can drive</string>
+    <string name="pico_placa_even_digits">On even days, plates ending in these can drive</string>
+    <string name="pico_placa_holidays">No restriction on holidays</string>
+    <string name="pico_placa_reset">Restore Bogotá\'s rule</string>
+</resources>

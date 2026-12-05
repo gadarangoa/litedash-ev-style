@@ -206,6 +206,11 @@ internal fun Modules(d: Dependencies, revision: Int, open: (SettingsSection) -> 
         // Clima: al prenderlo pide la ubicación aproximada (y lo trae al momento); apagado no usa ni red ni ubicación.
         val enableWeather = rememberEnableWeather(d.weather)
         ModuleRow(Icons.sun, stringResource(R.string.weather_switch), d.weather.enabled, { on -> if (on) enableWeather() else d.weather.disable() })
+        // Pico y placa: solo reglas y fechas, sin red ni permisos. Al prenderlo, a poner la placa.
+        ModuleRow(Icons.plate, stringResource(R.string.module_pico_placa), d.prefs.picoPlacaModule, { on ->
+            d.prefs.picoPlacaModule = on
+            if (on && d.prefs.picoPlacaPlate == null) open(SettingsSection.PICO_PLACA)
+        }) { open(SettingsSection.PICO_PLACA) }
     }
 }
 

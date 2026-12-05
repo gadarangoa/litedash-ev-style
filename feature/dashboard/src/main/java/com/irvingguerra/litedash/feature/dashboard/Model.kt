@@ -216,6 +216,8 @@ object TileTypes {
     const val PROJECTION = "projection"
     /** Presión de las cuatro llantas (módulo de llantas). */
     const val TIRES = "tires"
+    /** Pico y placa de tu placa hoy (módulo Pico y placa). */
+    const val PICO_PLACA = "pico_placa"
     const val APP = "app"
 }
 

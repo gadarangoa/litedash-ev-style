@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pico y placa (Bogotá, vehículos particulares): módulo, pieza del inicio y sus ajustes. -->
+    <string name="module_pico_placa">Pico y placa</string>
+    <string name="tile_pico_placa">Pico y placa</string>
+    <string name="tile_pico_placa_help">Si hoy puedes circular con tu placa en Bogotá y a qué hora</string>
+    <string name="pico_placa_set_plate">Toca para poner tu placa</string>
+    <string name="pico_placa_free_today">Hoy puedes circular</string>
+    <string name="pico_placa_no_rule_day">Hoy no hay pico y placa</string>
+    <string name="pico_placa_holiday">Festivo: no hay pico y placa</string>
+    <string name="pico_placa_next">Próximo pico y placa: %1$s</string>
+    <string name="pico_placa_today_later">Hoy tienes pico y placa</string>
+    <string name="pico_placa_hours">De %1$s a %2$s</string>
+    <string name="pico_placa_active">En pico y placa</string>
+    <string name="pico_placa_until">No circules hasta las %1$s</string>
+    <string name="pico_placa_ended">Ya puedes circular</string>
+    <string name="pico_placa_ended_at">El pico y placa terminó a las %1$s</string>
+    <string name="pico_placa_plate">Tu placa</string>
+    <string name="pico_placa_plate_hint">ABC123</string>
+    <string name="pico_placa_plate_help">Solo cuenta el último número. Reglas para vehículos particulares en Bogotá.</string>
+    <string name="pico_placa_plate_invalid">La placa debe terminar en número</string>
+    <string name="pico_placa_today">Hoy</string>
+    <string name="pico_placa_rules">Reglas</string>
+    <string name="pico_placa_rules_help">Vienen con la norma de Bogotá de diciembre de 2026: lunes a viernes de 6:00 a. m. a 9:00 p. m., sin festivos. Si la Secretaría de Movilidad la cambia, ajústala aquí.</string>
+    <string name="pico_placa_start">Empieza</string>
+    <string name="pico_placa_end">Termina</string>
+    <string name="pico_placa_days">Días con pico y placa</string>
+    <string name="pico_placa_odd_digits">Días impares circulan las placas terminadas en</string>
+    <string name="pico_placa_even_digits">Días pares circulan las placas terminadas en</string>
+    <string name="pico_placa_holidays">Sin pico y placa en festivos</string>
+    <string name="pico_placa_reset">Volver a la norma de Bogotá</string>
+</resources>

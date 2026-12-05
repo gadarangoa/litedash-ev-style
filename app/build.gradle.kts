@@ -172,6 +172,7 @@ dependencies {
     implementation(project(":feature:obd"))
     implementation(project(":feature:tpms"))
     implementation(project(":feature:link"))
+    implementation(project(":feature:picoyplaca"))
 
     // Compose (foundation y ui) llega de core:ui; el BOM fija la versión de lo de Compose que trae activity-compose.
     implementation(platform(libs.compose.bom))

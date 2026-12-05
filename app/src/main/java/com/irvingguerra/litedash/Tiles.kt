@@ -99,6 +99,7 @@ val TileSpecs = listOf(
     TileSpec(TileTypes.WORKSHOP, R.string.workshop, SizeLimits(2, 2), 4 to 2, R.string.tile_workshop_help),
     TileSpec(TileTypes.PROJECTION, R.string.tile_projection, SizeLimits(4, 2), 6 to 2, R.string.tile_projection_help),
     TileSpec(TileTypes.TIRES, R.string.tile_tires, SizeLimits(2, 2), 4 to 4, R.string.tile_tires_help),
+    TileSpec(TileTypes.PICO_PLACA, R.string.tile_pico_placa, SizeLimits(4, 2), 6 to 2, R.string.tile_pico_placa_help),
     TileSpec(TileTypes.APP, R.string.tile_app, SizeLimits(2, 2), 2 to 2, R.string.tile_app_help),
 )
 

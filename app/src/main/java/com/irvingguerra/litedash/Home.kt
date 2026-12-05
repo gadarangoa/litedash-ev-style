@@ -177,6 +177,8 @@ sealed interface Panel {
     data object TiresSettings : Panel
     /** Ajustes abiertos en Celular, donde se vincula LiteDash Connect (desde «Controla la música desde tu celular»). */
     data object PhoneSettings : Panel
+    /** Ajustes abiertos en Pico y placa (desde su pieza). */
+    data object PicoPlacaSettings : Panel
 }
 
 /**
@@ -371,6 +373,7 @@ fun TileContent(d: Dependencies, p: Tile, apps: List<App>, car: CarPackage?, rev
             actions.onPanel(Panel.AppsSettings)
         }
         TileTypes.TIRES -> TiresTile(d, showCar = p.flag(WidgetFlags.CAR), onOpen = actions.onTires, onSettings = { actions.onPanel(Panel.TiresSettings) })
+        TileTypes.PICO_PLACA -> PicoYPlacaTile(d) { actions.onPanel(Panel.PicoPlacaSettings) }
         TileTypes.MAP -> Box(Modifier.expandable(p, actions)) {
             // Con «Navegar con: App de mapas», el toque y Casa/Trabajo abren esa app; si no, todo es el mapa de LiteDash.
             val app = externalMapApp(d, apps)
@@ -418,6 +421,7 @@ private fun Modifier.expandable(p: Tile, actions: TileActions) =
 fun moduleOff(d: Dependencies, type: String): Int? = when (type) {
     TileTypes.WORKSHOP, TileTypes.GAUGE -> R.string.module_obd.takeIf { !d.obdModule }
     TileTypes.TIRES -> R.string.module_tpms.takeIf { !d.hasTpmsSource }
+    TileTypes.PICO_PLACA -> R.string.module_pico_placa.takeIf { !d.prefs.picoPlacaModule }
     else -> null
 }
 
@@ -429,7 +433,8 @@ fun showsTires(d: Dependencies, p: Tile): Boolean =
     TileTires.parse(p.data) ?: (p.type != TileTypes.IMAGE && d.prefs.tiresOnCar != TiresOnCar.OFF)
 
 /**
- * Lo que se ofrece para agregar: Llantas siempre (agregarla prende su módulo); lo del OBD, con el OBD; el Mapa no en
+ * Lo que se ofrece para agregar: Llantas siempre (agregarla prende su módulo); lo del OBD, con el OBD; Pico y placa (solo
+ * Bogotá), con su módulo prendido en Ajustes → Módulos; el Mapa no en
  * una página con mapa de fondo (se verían dos).
  */
 fun offered(d: Dependencies, type: String) = when {
@@ -1016,7 +1021,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
             CompositionLocalProvider(LocalGuidePill provides guidePill) { FitShort {
                 when (p) {
                     Panel.Drawer -> DrawerPanel(d, apps, close = { panel = null })
-                    Panel.Settings, Panel.Updates, Panel.Report, Panel.Language, Panel.Appearance, Panel.Workshop, Panel.AppsSettings, Panel.TiresSettings, Panel.PhoneSettings -> SettingsPanel(
+                    Panel.Settings, Panel.Updates, Panel.Report, Panel.Language, Panel.Appearance, Panel.Workshop, Panel.AppsSettings, Panel.TiresSettings, Panel.PhoneSettings, Panel.PicoPlacaSettings -> SettingsPanel(
                         d,
                         revision = revision,
                         close = { panel = null },
@@ -1031,6 +1036,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                             Panel.AppsSettings -> SettingsSection.APPS
                             Panel.TiresSettings -> SettingsSection.TIRES
                             Panel.PhoneSettings -> SettingsSection.PHONE
+                            Panel.PicoPlacaSettings -> SettingsSection.PICO_PLACA
                             Panel.Language, Panel.Appearance -> SettingsSection.APPEARANCE
                             else -> SettingsSection.CAR
                         },

@@ -4,6 +4,15 @@ Todos los cambios que nota quien usa LiteDash. Formato
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones
 [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Nuevo
+- **Pico y placa (Bogotá):** pon tu placa y el widget te dice si hoy puedes circular, a qué hora empieza y termina, y
+  cuándo te vuelve a tocar. Viene con la norma de diciembre de 2026 para particulares (lunes a viernes de 6:00 a. m. a
+  9:00 p. m., días impares las placas 1 a 5 y pares 6 a 0, sin festivos), que puedes ajustar si cambia. Los festivos
+  se calculan sin internet. Es solo para Bogotá, así que viene apagado: se prende en Ajustes → Módulos y desde ahí se
+  puede agregar el widget.
+
 ## [1.6.0] - 2026-11-29
 
 Tus propios Diseños, un fondo distinto en cada página y más cosas desde el celular.
