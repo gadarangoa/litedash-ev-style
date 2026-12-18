@@ -92,9 +92,7 @@ import com.irvingguerra.litedash.core.ui.FileBrowser
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.MORSE_ASPECT
-import com.irvingguerra.litedash.core.ui.MORSE_INTRO_MS
 import com.irvingguerra.litedash.core.ui.MorseMark
-import com.irvingguerra.litedash.core.ui.MorseMarkIntro
 import com.irvingguerra.litedash.core.ui.Radius
 import com.irvingguerra.litedash.core.ui.Segmented
 import com.irvingguerra.litedash.core.ui.SwitchRow
@@ -494,8 +492,9 @@ fun SavedTileImage(name: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Animación de entrada al abrir LiteDash. Sin imagen propia, la marca —·· se arma (el guion
- * entra y los puntos caen saltando); con tu imagen, aparece desde el fondo y crece un poco.
+ * Animación de entrada al abrir LiteDash. Sin imagen propia, el emblema del auto se enciende
+ * con un destello y debajo aparece el crédito a LiteDash ([VwIntro]); con tu imagen, aparece
+ * desde el fondo y crece un poco.
  * Al final se desvanece hacia el inicio. Un toque la salta.
  */
 @Composable
@@ -519,8 +518,8 @@ fun LogoIntro(onDone: () -> Unit) {
         delay(250)
         snapshotFlow { current.loaded }.first { it }
         if (current.image == null) {
-            time.animateTo(MORSE_INTRO_MS.toFloat(), tween(MORSE_INTRO_MS, easing = LinearEasing))
-            delay(450)
+            time.animateTo(VW_INTRO_MS.toFloat(), tween(VW_INTRO_MS, easing = LinearEasing))
+            delay(600)
         } else {
             launch { scale.animateTo(1f, tween(1400, easing = FastOutSlowInEasing)) }
             alpha.animateTo(1f, tween(600))
@@ -537,14 +536,14 @@ fun LogoIntro(onDone: () -> Unit) {
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDone),
         contentAlignment = Alignment.Center,
     ) {
-        // Con tu imagen, la tuya; sin ella, la marca de LiteDash armándose.
+        // Con tu imagen, la tuya; sin ella, el emblema del auto encendiéndose y el crédito a LiteDash.
         val image = logo.image
         when {
             image != null -> Box(
                 Modifier.fillMaxSize(0.55f).graphicsLayer { scaleX = scale.value; scaleY = scale.value; this.alpha = alpha.value },
                 contentAlignment = Alignment.Center,
             ) { Image(image, null, Modifier.fillMaxSize(0.7f)) }
-            logo.loaded -> MorseMarkIntro({ time.value }, Modifier.fillMaxWidth(0.33f).aspectRatio(MORSE_ASPECT))
+            logo.loaded -> VwIntro({ time.value }, Modifier.fillMaxSize())
         }
     }
 }
