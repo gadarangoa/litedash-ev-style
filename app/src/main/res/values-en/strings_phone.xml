@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings → Phone: the network, linking the screen with the LiteDash Connect app and how the link is doing. -->
+<!-- Settings → Phone: the network, linking the screen with the LD Companion app and how the link is doing. -->
 <resources>
     <string name="phone_section">Phone</string>
-    <string name="phone_help">Your LiteDash account lives in the LiteDash Connect app on your phone.</string>
+    <string name="phone_help">Control your car and the screen\'s look from LD Companion, the app on your phone.</string>
     <string name="phone_permission">Permission needed</string>
     <string name="phone_permission_body">To talk to your phone, Android asks you to let LiteDash use the local network (Nearby devices).</string>
     <string name="local_network_allow">Allow</string>
@@ -20,18 +20,18 @@
         <item quantity="one">Code %1$s · expires in %2$d minute</item>
         <item quantity="other">Code %1$s · expires in %2$d minutes</item>
     </plurals>
-    <string name="phone_step_install">Install LiteDash Connect and create your account</string>
-    <string name="phone_step_tap">Tap “Link my screen”</string>
+    <string name="phone_step_install">Open LD Companion on your phone</string>
+    <string name="phone_step_tap">Tap “Escanear QR”</string>
     <string name="phone_step_scan">Point the camera at this code</string>
-    <string name="phone_type_code">No camera? In LiteDash Connect tap “Type a code” and enter %1$s</string>
+    <string name="phone_type_code">No camera? For now LD Companion only links with this QR</string>
     <string name="phone_connected">Connected</string>
     <string name="phone_searching">Looking for your phone…</string>
-    <string name="phone_model_app">%1$s · LiteDash Connect %2$s</string>
+    <string name="phone_model_app">%1$s · LD Companion %2$s</string>
     <string name="phone_link">Link</string>
     <string name="phone_link_ok">Your phone and the screen are talking</string>
-    <string name="phone_music_blocked">To see your music here, open LiteDash Connect and tap “Allow” under Link</string>
+    <string name="phone_music_blocked">To see your music here, open LD Companion and tap “Allow” under Link</string>
     <string name="phone_link_no_network">The screen isn’t on any network with your phone</string>
-    <string name="phone_link_open_app">Your phone isn\'t answering: unlock it or open LiteDash Connect on this same network</string>
+    <string name="phone_link_open_app">Your phone isn\'t answering: unlock it or open LD Companion on this same network</string>
     <string name="phone_sound">Sound</string>
     <string name="phone_sound_ok">Bluetooth connected · %1$s</string>
     <string name="phone_sound_ok_plain">Bluetooth connected</string>
@@ -45,7 +45,7 @@
     <string name="phone_search_now">Search now</string>
     <string name="phone_unlink">Unlink</string>
     <string name="phone_unlink_question">Unlink this phone?</string>
-    <string name="phone_unlink_message">To connect it again you\'ll have to scan the code again from LiteDash Connect.</string>
+    <string name="phone_unlink_message">To connect it again you\'ll have to scan the code again from LD Companion.</string>
     <string name="phone_no_sound">No sound? Connect Bluetooth</string>
     <string name="music_mode_phone">While your phone is connected and plays music, the Music widget shows and controls it. When it leaves, it goes back to what you had.</string>
     <!-- Lo que ve el celular cuando no se pudo cambiar tu auto (carJob failed). -->

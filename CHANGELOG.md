@@ -7,6 +7,8 @@ Todos los cambios que nota quien usa LiteDash. Formato
 ## [Sin publicar]
 
 ### Nuevo
+- **Ajustes → Celular habla de LD Companion:** los pasos para vincular, las ayudas y los avisos nombran la app propia
+  del celular en vez de LiteDash Connect. Por ahora se vincula solo con el QR.
 - **Animación de entrada con el emblema del auto:** sin imagen propia, aparece el emblema oficial de VW y debajo «Powered by LiteDash».
 - **Pico y placa (Bogotá):** pon tu placa y el widget te dice si hoy puedes circular, a qué hora empieza y termina, y
   cuándo te vuelve a tocar. Viene con la norma de diciembre de 2026 para particulares (lunes a viernes de 6:00 a. m. a
