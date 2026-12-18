@@ -492,8 +492,8 @@ fun SavedTileImage(name: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Animación de entrada al abrir LiteDash. Sin imagen propia, el emblema del auto se enciende
- * con un destello y debajo aparece el crédito a LiteDash ([VwIntro]); con tu imagen, aparece
+ * Animación de entrada al abrir LiteDash. Sin imagen propia, aparece el emblema oficial del auto
+ * y debajo el crédito a LiteDash ([VwIntro]); con tu imagen, aparece
  * desde el fondo y crece un poco.
  * Al final se desvanece hacia el inicio. Un toque la salta.
  */
@@ -519,7 +519,7 @@ fun LogoIntro(onDone: () -> Unit) {
         snapshotFlow { current.loaded }.first { it }
         if (current.image == null) {
             time.animateTo(VW_INTRO_MS.toFloat(), tween(VW_INTRO_MS, easing = LinearEasing))
-            delay(600)
+            delay(900)
         } else {
             launch { scale.animateTo(1f, tween(1400, easing = FastOutSlowInEasing)) }
             alpha.animateTo(1f, tween(600))
@@ -536,7 +536,7 @@ fun LogoIntro(onDone: () -> Unit) {
             .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onDone),
         contentAlignment = Alignment.Center,
     ) {
-        // Con tu imagen, la tuya; sin ella, el emblema del auto encendiéndose y el crédito a LiteDash.
+        // Con tu imagen, la tuya; sin ella, el emblema oficial del auto y el crédito a LiteDash.
         val image = logo.image
         when {
             image != null -> Box(

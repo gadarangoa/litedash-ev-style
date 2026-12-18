@@ -7,7 +7,7 @@ Todos los cambios que nota quien usa LiteDash. Formato
 ## [Sin publicar]
 
 ### Nuevo
-- **Animación de entrada con el emblema del auto:** sin imagen propia, el emblema VW se traza, se enciende con un destello y un halo azul, y debajo aparece «Powered by LiteDash».
+- **Animación de entrada con el emblema del auto:** sin imagen propia, aparece el emblema oficial de VW y debajo «Powered by LiteDash».
 - **Pico y placa (Bogotá):** pon tu placa y el widget te dice si hoy puedes circular, a qué hora empieza y termina, y
   cuándo te vuelve a tocar. Viene con la norma de diciembre de 2026 para particulares (lunes a viernes de 6:00 a. m. a
   9:00 p. m., días impares las placas 1 a 5 y pares 6 a 0, sin festivos), que puedes ajustar si cambia. Los festivos
