@@ -164,7 +164,6 @@ dependencies {
     implementation(project(":feature:music"))
     implementation(project(":feature:player"))
     implementation(project(":feature:car"))
-    implementation(project(":feature:car3d"))
     // Play prohíbe actualizarse por fuera de la tienda: el actualizador solo viaja en la versión de GitHub.
     "githubImplementation"(project(":feature:updater"))
     implementation(project(":feature:navigation"))
