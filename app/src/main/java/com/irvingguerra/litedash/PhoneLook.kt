@@ -67,7 +67,7 @@ private fun readLook(context: Context, d: Dependencies): PhoneLook {
         solid = solidOf(prefs.cardOpacity),
         depth = prefs.glassDepth.stored,
         design = prefs.design.orEmpty(),
-        designs = DESIGNS.map { PhoneDesign(it.id, context.getString(it.name)) } + prefs.mine.map { PhoneDesign(it.id, it.name) },
+        designs = DESIGNS.map { PhoneDesign(it.id, context.getString(it.name)) },
         page = d.dashboard.page,
         pages = d.dashboard.pageCount,
     )
@@ -126,15 +126,11 @@ private fun applyLook(context: Context, d: Dependencies, edit: PhoneLookEdit) {
     val prefs = d.prefs
     edit.page?.let(d.dashboard::goTo)
     edit.design?.let { id ->
-        val factory = designOf(id)
-        val mine = if (factory == null) prefs.mine.firstOrNull { it.id == id } else null
-        // «Día y noche» se queda si lo tenías; su fondo de día o de noche lo acomoda solo el inicio.
-        if (factory != null) applyDesign(d, context, phoneScope, factory, dark = factory.theme != ThemeMode.LIGHT)
-        if (mine != null) applyMyDesign(d, context, phoneScope, mine)
+        // Solo existe el Diseño EV; «Día y noche» se queda si lo tenías.
+        designOf(id)?.let { applyDesign(d, context, phoneScope, it, dark = it.theme != ThemeMode.LIGHT) }
     }
     edit.theme?.let { prefs.theme = it }
-    if (edit.accentNone) prefs.accentColor = null else edit.accent?.let { prefs.accentColor = Color(it) }
-    if (edit.cardsNone) prefs.cardColor = null else edit.cards?.let { prefs.cardColor = Color(it) }
+    // Los colores son siempre los de Volkswagen: un realce o un color de tarjetas que pida el celular no se pone.
     edit.glass?.let { prefs.cardStyle = if (it) CardStyle.GLASS else CardStyle.SOLID }
     edit.solid?.let { prefs.cardOpacity = opacityOf(it) }
     edit.depth?.let { prefs.glassDepth = it }

@@ -7,6 +7,10 @@ Todos los cambios que nota quien usa LiteDash. Formato
 ## [Sin publicar]
 
 ### Nuevo
+- **Solo para el Gol, con los colores de Volkswagen:** los temas claro y oscuro usan el azul VW, el blanco y el cian de
+  la línea eléctrica. Queda un único Diseño, EV, y se quitan los fondos de pantalla (los de LiteDash, tu foto y los de
+  cada página), la galería de Diseños, Mis Diseños y los colores propios de tarjetas e interfaz. El fondo de una página
+  es el color del tema o el mapa.
 - **Ajustes → Celular habla de LD Companion:** los pasos para vincular, las ayudas y los avisos nombran la app propia
   del celular en vez de LiteDash Connect. Por ahora se vincula solo con el QR.
 - **Animación de entrada con el emblema del auto:** sin imagen propia, aparece el emblema oficial de VW y debajo «Powered by LiteDash».

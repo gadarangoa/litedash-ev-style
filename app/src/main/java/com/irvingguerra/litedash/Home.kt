@@ -150,7 +150,6 @@ sealed interface Panel {
     data object Appearance : Panel
     data object AddTile : Panel
     data object Templates : Panel
-    data object Designs : Panel
     /** El fondo de pantalla del inicio (botón "Fondo" al acomodar). */
     data object Wallpaper : Panel
     /** Lo de la barra de apps (botón "Barra" al acomodarla): agregar botones y apps, posición, tamaño, estilo. */
@@ -605,9 +604,6 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
             if (d.music.onPhoneLink === link) d.music.onPhoneLink = null
         }
     }
-    // Un Diseño recién aplicado (también desde «Diseños» al acomodar): se sale de acomodar, así al cerrar el panel sale
-    // su aviso con «Deshacer» (acomodando no hay avisos).
-    LaunchedEffect(DesignNotice.shown) { if (DesignNotice.active) editing = false }
     // A dónde lleva «atrás» (y cerrar) desde [p]: elegir la app o el dato, a quien lo pidió; lo demás, al inicio.
     fun backOf(p: Panel?): Panel? = when (p) {
         is Panel.PickApp -> p.back
@@ -810,14 +806,10 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
         // El fondo de esta página: su imagen propia o la de todas.
         val wallpaper = d.dashboard.image
         ShownWallpaper(wallpaper)
-        UnusedPageImages(d)
         val blurred = rememberWallpaperBackdrop(glass && calm, wallpaper) { d.prefs.wallpaperDim }
         val homeLook = remember(d.prefs.cardStyle, d.prefs.cardOpacity, d.prefs.glassDepth, blurred, calm) {
             CardLook(d.prefs.cardStyle, d.prefs.cardOpacity, blurred, calm, d.prefs.glassDepth)
         }
-        // El fondo de un Diseño que espera internet: se baja cuando haya red (también con Ajustes o un panel abierto).
-        PendingDesignWallpaper(d.prefs)
-        ThemedDesignWallpaper(wallpaper)
         if (panel == null) CompositionLocalProvider(LocalHomeCovered provides homeCovered, LocalCardLook provides homeLook) {
             Box(Modifier.fillMaxSize().hiddenWhen { homeCovered }) {
                 // Detrás de todo, el fondo de esta página: tu imagen (Inicio y apariencia → Inicio → Fondo de pantalla) o
@@ -877,7 +869,6 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                                 weather = d.weather,
                                 onAdd = { panel = Panel.AddTile },
                                 onTemplates = { panel = Panel.Templates },
-                                onDesigns = { panel = Panel.Designs },
                                 onWallpaper = { panel = Panel.Wallpaper },
                                 onFinish = { editing = false },
                                 pages = d.dashboard,
@@ -985,7 +976,6 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                                         if (calm) d.updates?.Banner(onOpen = { openAbout(); panel = Panel.Updates })
                                         val newModel = d.cars.outdated?.takeIf { it.id == car?.id }
                                         if (calm && car != null && newModel != null) CarUpdateNotice(d.cars, car, newModel)
-                                        if (calm) DesignAppliedNotice(d)
                                     }
                                 }
                             }
@@ -1028,7 +1018,6 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         // Acomodar cierra lo que esté en grande (si no, el tablero ni se ve).
                         onEdit = { panel = null; expanded = null; editing = true },
                         onTemplates = { panel = Panel.Templates },
-                        onDesigns = { panel = Panel.Designs },
                         onAddTile = { panel = Panel.AddTile },
                         start = when (p) {
                             Panel.Updates, Panel.Report -> SettingsSection.SYSTEM
@@ -1042,11 +1031,7 @@ fun Home(d: Dependencies, revision: Int, homePressed: Int) {
                         },
                         onTires = { panel = null; tiresLayer.open = true },
                     )
-                    Panel.Templates -> TemplatesPanel(d.dashboard, close = { panel = null }, onDesigns = { panel = Panel.Designs })
-                    Panel.Designs -> DesignsPanel(d, close = { panel = null }, onCustomize = {
-                        openInterfaceSettings()
-                        panel = Panel.Appearance
-                    })
+                    Panel.Templates -> TemplatesPanel(d.dashboard, close = { panel = null })
                     Panel.BarSettings -> BarSettingsPanel(d, apps, close = { panel = null })
                     Panel.Wallpaper -> PanelScaffold(
                         if (d.dashboard.pageCount > 1) stringResource(R.string.page_background_title, d.dashboard.page + 1) else stringResource(R.string.wallpaper_title),
@@ -1234,12 +1219,6 @@ fun dockFavorites(d: Dependencies, apps: List<App>): List<App> {
 private fun topBarHeight() = if (isShortScreen()) 44.dp else 64.dp
 private val TOP_BAR_HIDDEN = 12.dp
 
-/**
- * Ancho de ventana desde el que «Diseños» va junto a «Plantillas» en la barra de acomodar (1024×600 ya los lleva a los
- * dos); más angosta (de pie), las páginas y el título no caben y «Diseños» queda en el encabezado de Plantillas.
- */
-private val DESIGNS_IN_BAR = 1000.dp
-
 @Composable
 private fun TopBar(
     editing: Boolean,
@@ -1248,7 +1227,6 @@ private fun TopBar(
     weather: WeatherRepository,
     onAdd: () -> Unit,
     onTemplates: () -> Unit,
-    onDesigns: () -> Unit,
     onWallpaper: () -> Unit,
     onFinish: () -> Unit,
     pages: DashboardState,
@@ -1293,8 +1271,6 @@ private fun TopBar(
                 }
             }
             Button(stringResource(R.string.wallpaper_button), onWallpaper)
-            val window = LocalWindowInfo.current.containerSize.width
-            if (with(LocalDensity.current) { window.toDp() } >= DESIGNS_IN_BAR) Button(stringResource(R.string.designs), onDesigns)
             Button(stringResource(R.string.templates), onTemplates)
             Button(stringResource(R.string.add), onAdd)
             Button(stringResource(R.string.done), onFinish, primary = true)

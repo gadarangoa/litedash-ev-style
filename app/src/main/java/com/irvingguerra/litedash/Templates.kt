@@ -91,7 +91,6 @@ private enum class TemplateTab(val title: Int, val templates: List<Template>, va
     MAP(R.string.templates_tab_map, MAP_TEMPLATES),
     ROAD(R.string.templates_tab_road, listOf(Template.MAP_CAR, Template.CARDS, Template.CENTER, Template.CAR_SPEED, Template.SPORT, Template.VERTICAL), TileTypes.ROAD),
     SPEED(R.string.templates_tab_speed, listOf(Template.SPEED, Template.SPEED_WIDGETS)),
-    WALLPAPER(R.string.templates_tab_wallpaper, listOf(Template.WALL_CARDS, Template.WALL_SIDE, Template.MINIMAL)),
 }
 
 /**
@@ -102,12 +101,11 @@ private enum class TemplateTab(val title: Int, val templates: List<Template>, va
  * pestaña sin ninguna para tu pantalla no sale.
  */
 @Composable
-fun TemplatesPanel(dashboard: DashboardState, close: () -> Unit, onDesigns: () -> Unit) {
+fun TemplatesPanel(dashboard: DashboardState, close: () -> Unit) {
     val grid = dashboard.grid ?: return
     val c = LocalColors.current
     val suggested = grid.coarse.suggestedTemplate()
-    // Arriba, los Diseños (el acomodo con sus colores y su fondo).
-    PanelScaffold(stringResource(R.string.templates), close, header = { Button(stringResource(R.string.designs), onDesigns) }) {
+    PanelScaffold(stringResource(R.string.templates), close) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(24.dp)) {
             Label(stringResource(R.string.templates_help), Typography.body, c.textMuted)
             val shownTabs = TemplateTab.entries.filter { t -> t.templates.any { it.fits(grid.vertical) } }
@@ -124,7 +122,6 @@ fun TemplatesPanel(dashboard: DashboardState, close: () -> Unit, onDesigns: () -
                 TemplateTab.MAP -> Label(stringResource(R.string.templates_map_help), Typography.small, c.textMuted)
                 TemplateTab.ROAD -> Label(stringResource(R.string.templates_road_help), Typography.small, c.textMuted)
                 TemplateTab.SPEED -> Label(stringResource(R.string.templates_speed_help), Typography.small, c.textMuted)
-                TemplateTab.WALLPAPER -> Label(stringResource(R.string.templates_wallpaper_help), Typography.small, c.textMuted)
                 TemplateTab.CAR -> Unit
             }
             // Cada plantilla armada una vez por pestaña (para no repetir y para su miniatura).

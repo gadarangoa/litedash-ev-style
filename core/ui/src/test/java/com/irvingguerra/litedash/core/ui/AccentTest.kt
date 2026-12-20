@@ -23,7 +23,7 @@ class AccentTest {
 
     @Test fun el_texto_sobre_el_color_es_el_que_mas_se_lee() {
         // Amarillo en oscuro: se lee mejor con tinta; azul fuerte en claro: con blanco.
-        assertEquals(DarkColors.background, DarkColors.withAccent(Color(0xFFFFD60A)).onPrimary)
+        assertEquals(Color(0xFF0E1013), DarkColors.withAccent(Color(0xFFFFD60A)).onPrimary)
         assertEquals(Color.White, LightColors.withAccent(Color(0xFF0A3DFF)).onPrimary)
     }
 

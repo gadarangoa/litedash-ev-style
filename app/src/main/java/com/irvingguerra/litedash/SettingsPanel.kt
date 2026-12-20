@@ -90,7 +90,6 @@ fun SettingsPanel(
     /** El panel Plantillas (Inicio y apariencia → Inicio → Acomodo). */
     onTemplates: () -> Unit,
     /** El panel Diseños (Inicio y apariencia → Inicio → Diseño). */
-    onDesigns: () -> Unit,
     /** El panel Agregar del inicio (Inicio y apariencia → Inicio → Agregar widget). */
     onAddTile: () -> Unit,
     start: SettingsSection = SettingsSection.CAR,
@@ -131,7 +130,7 @@ fun SettingsPanel(
                         LocalGuidePill.current?.invoke()
                     }
                     when (section) {
-                        SettingsSection.APPEARANCE -> Appearance(d, revision, onEdit, onTemplates, onDesigns, onAddTile)
+                        SettingsSection.APPEARANCE -> Appearance(d, revision, onEdit, onTemplates, onAddTile)
                         SettingsSection.CAR -> CarSettings(d)
                         SettingsSection.APPS -> AppsSettings(d, requestMap = {
                             openMapRequest()

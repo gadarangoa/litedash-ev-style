@@ -28,7 +28,7 @@
     <string name="arrange_your_home">Arrange your home</string>
     <string name="arrange_hint">Tap a widget to see its options</string>
     <string name="templates">Layouts</string>
-    <string name="wallpaper_button">Wallpaper</string>
+    <string name="wallpaper_button">Background</string>
     <string name="templates_help">Pick a starting point. Then move and resize anything you like.</string>
     <string name="template_apply_title">Use “%1$s” on this page?</string>
     <string name="template_apply_message">What you arranged on it is removed.</string>
@@ -159,6 +159,8 @@
     <string name="design_new_page">New page</string>
     <string name="design_with_changes">With your changes</string>
     <string name="design_applied">Design applied: %1$s</string>
+    <string name="design_ev">EV</string>
+    <string name="design_ev_tagline">Your Gol in Volkswagen colours.</string>
     <string name="design_graphite">Graphite</string>
     <string name="design_graphite_tagline">Dark and refined. The default.</string>
     <string name="design_cloud">Cloud</string>
@@ -221,6 +223,8 @@
     <string name="back">Back</string>
     <string name="next">Next</string>
     <string name="welcome_car">Pick a color or find your model in the catalog.</string>
+    <string name="welcome_theme_title">Pick the theme</string>
+    <string name="welcome_theme">Light, dark or switching with the daylight. Always in Volkswagen colours.</string>
     <string name="welcome_design_title">Choose your Design</string>
     <string name="welcome_design">Change it anytime, and every detail later.</string>
     <string name="see_catalog">See the catalog</string>
@@ -492,7 +496,7 @@
     <string name="tab_models">Models</string>
     <string name="tab_sensors">Sensors</string>
     <string name="obd_no_readiness">Your car doesn\'t report the inspection monitors.</string>
-    <string name="wallpaper_title">Wallpaper</string>
+    <string name="wallpaper_title">Background</string>
     <string name="wallpaper_help">A LiteDash wallpaper (downloaded when you tap it) or a photo of yours, for every page without its own wallpaper. Without one, the theme background.</string>
     <string name="wallpaper_included">LiteDash wallpapers</string>
     <string name="wallpaper_photos">Photos</string>

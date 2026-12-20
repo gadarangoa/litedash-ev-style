@@ -59,6 +59,17 @@ object Brand {
     val Amber = Color(0xFFFFB224)
 }
 
+/**
+ * Los colores de Volkswagen en los que se basan los dos temas: el azul VW (navy), el cian de la línea eléctrica ID.
+ * (el realce del tema oscuro), un azul medio que sí contrasta sobre blanco (el realce del claro) y el blanco.
+ */
+object VwColors {
+    val Blue = Color(0xFF001E50)
+    val Cyan = Color(0xFF00B0F0)
+    val MidBlue = Color(0xFF0062B8)
+    val White = Color(0xFFFFFFFF)
+}
+
 /** Colores que se repiten entre los temas: tinta (fondo oscuro), tinta y papel del claro, y su ámbar. */
 private val Ink = Color(0xFF0E1013)
 private val Good = Color(0xFF3FB27F)
@@ -158,35 +169,35 @@ internal fun contrast(a: Color, b: Color): Float {
 // borde sobre un fondo apenas distinto, texto secundario gris y el color de realce solo en lo importante.
 val DarkColors = Colors(
     dark = true,
-    background = Ink,
-    surface = Color(0xFF1A1D22),
-    surfaceHigh = Color(0xFF262A31),
-    line = Color(0xFF2A2F37),
-    text = Brand.LightWhite,
-    textMuted = Color(0xFF8B939E),
-    accent = Brand.Amber,
+    background = Color(0xFF000B1F),
+    surface = Color(0xFF001738),
+    surfaceHigh = Color(0xFF0A2650),
+    line = Color(0xFF15305C),
+    text = VwColors.White,
+    textMuted = Color(0xFF9DB0CC),
+    accent = VwColors.Cyan,
     danger = Color(0xFFFF6B5E),
     warning = Brand.Amber,
     good = Good,
-    primary = Brand.LightWhite,
-    onPrimary = Ink,
+    primary = VwColors.White,
+    onPrimary = VwColors.Blue,
 )
 
 val LightColors = Colors(
     dark = false,
-    background = LightPaper,
-    surface = Color.White,
-    surfaceHigh = Color(0xFFF0F2F5),
-    line = Color(0xFFE3E6EA),
-    text = LightInk,
-    // ≥ 4.5 sobre el fondo, lo elevado y la tarjeta (el #7D8590 de antes daba 3.1 sobre el fondo).
-    textMuted = Color(0xFF626A75),
-    accent = LightAmber,
+    background = Color(0xFFEEF2F7),
+    surface = VwColors.White,
+    surfaceHigh = Color(0xFFE3EAF3),
+    line = Color(0xFFD5DEE9),
+    text = VwColors.Blue,
+    // ≥ 4.5 sobre el fondo, lo elevado y la tarjeta.
+    textMuted = Color(0xFF4A5E80),
+    accent = VwColors.MidBlue,
     danger = Color(0xFFD93A2B),
     warning = LightAmber,
     good = Good,
-    primary = LightInk,
-    onPrimary = LightPaper,
+    primary = VwColors.Blue,
+    onPrimary = VwColors.White,
 )
 
 val LocalColors = staticCompositionLocalOf { DarkColors }

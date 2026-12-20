@@ -37,6 +37,8 @@
     <string name="page_remove_message">Se van sus widgets; tu primera página y las demás se quedan.</string>
     <string name="page_background_title">Fondo de la página %1$d</string>
     <string name="page_background_image">Imagen</string>
+    <string name="page_background_theme">Tema</string>
+    <string name="page_background_theme_help">El fondo es el color del tema Volkswagen: azul profundo en oscuro y claro de día.</string>
     <string name="page_background_map">Mapa</string>
     <string name="map_backdrop_help">El mapa te sigue detrás de tus widgets, contigo en el espacio libre. Su estilo es el de Ajustes → Apps → Navegación; sin internet usa tus zonas sin conexión.</string>
     <string name="map_backdrop_has_widget">Esta página tiene un widget Mapa: con el mapa de fondo se verían dos.</string>

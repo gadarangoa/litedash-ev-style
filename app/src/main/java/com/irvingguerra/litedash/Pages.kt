@@ -220,28 +220,14 @@ internal fun PageBackgroundSettings(d: Dependencies, page: Int = d.dashboard.pag
     val background = pages.backgrounds.getOrElse(page) { PageBackground.WALLPAPER }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Segmented(
-            listOf(PageBackground.WALLPAPER to stringResource(R.string.page_background_image), PageBackground.MAP to stringResource(R.string.page_background_map)),
+            listOf(PageBackground.WALLPAPER to stringResource(R.string.page_background_theme), PageBackground.MAP to stringResource(R.string.page_background_map)),
             background,
             { pages.setBackground(page, it) },
             check = true,
         )
         when (background) {
             PageBackground.WALLPAPER -> {
-                Label(stringResource(R.string.wallpaper_help), Typography.body, c.textMuted)
-                // Con fondo propio, lo que se elija abajo es solo de esta página (empieza como copia del de todas); sin
-                // él, es el de todas las páginas que no tienen el suyo.
-                val own = pages.images.getOrNull(page)
-                val context = LocalContext.current
-                val scope = rememberCoroutineScope()
-                SwitchRow(stringResource(R.string.page_wallpaper_own), own != null, { on ->
-                    if (!on) pages.setImage(page, null)
-                    else scope.launch {
-                        val key = newPageKey()
-                        startPageImage(context, key)
-                        pages.setImage(page, key)
-                    }
-                }, stringResource(R.string.page_wallpaper_own_help))
-                WallpaperSettings(d.prefs, own)
+                Label(stringResource(R.string.page_background_theme_help), Typography.body, c.textMuted)
             }
             PageBackground.MAP -> {
                 Label(stringResource(R.string.map_backdrop_help), Typography.body, c.textMuted)

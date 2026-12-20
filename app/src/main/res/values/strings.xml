@@ -160,6 +160,8 @@
     <string name="design_new_page">Nueva página</string>
     <string name="design_with_changes">Con tus cambios</string>
     <string name="design_applied">Diseño aplicado: %1$s</string>
+    <string name="design_ev">EV</string>
+    <string name="design_ev_tagline">Tu Gol con los colores de Volkswagen.</string>
     <string name="design_graphite">Grafito</string>
     <string name="design_graphite_tagline">Oscuro y elegante. El de fábrica.</string>
     <string name="design_cloud">Nube</string>
@@ -223,6 +225,8 @@
     <string name="next">Siguiente</string>
     <string name="welcome_car">Elige un color o busca tu modelo en el catálogo.</string>
     <string name="welcome_design_title">Elige tu Diseño</string>
+    <string name="welcome_theme_title">Elige el tema</string>
+    <string name="welcome_theme">Claro, oscuro o que cambie solo con el día. Siempre con los colores de Volkswagen.</string>
     <string name="welcome_design">Lo cambias cuando quieras, y luego cada detalle.</string>
     <string name="see_catalog">Ver el catálogo</string>
     <string name="not_now">Ahora no</string>
@@ -501,7 +505,7 @@
     <string name="tab_models">Modelos</string>
     <string name="tab_sensors">Sensores</string>
     <string name="obd_no_readiness">Tu auto no reporta los monitores de la verificación.</string>
-    <string name="wallpaper_title">Fondo de pantalla</string>
+    <string name="wallpaper_title">Fondo</string>
     <string name="wallpaper_help">Uno de los fondos de LiteDash (se baja al tocarlo) o una foto tuya, para todas las páginas que no tienen fondo propio. Sin fondo, el del tema.</string>
     <string name="wallpaper_included">Fondos de LiteDash</string>
     <string name="wallpaper_photos">Fotos</string>

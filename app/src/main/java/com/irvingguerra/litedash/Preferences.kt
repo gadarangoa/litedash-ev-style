@@ -25,6 +25,7 @@ import com.irvingguerra.litedash.feature.picoyplaca.PicoYPlacaRules
 import java.util.Locale
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
+import java.io.File
 
 /** Claves y valores guardados en el dispositivo: cambiar estos nombres borraría los ajustes de quien ya tiene LiteDash. */
 internal object PrefKeys {
@@ -51,6 +52,8 @@ internal object PrefKeys {
     const val DESIGN_UNDO = "design_undo"
     const val DESIGN_WALLPAPER = "design_wallpaper"
     const val MY_DESIGNS = "my_designs"
+    /** Ya se limpió lo de antes del Gol (fondos, Diseños, colores propios): la app va solo con el Diseño EV y los de VW. */
+    const val VW_ONLY = "vw_only_v1"
     const val TRIP_HISTORY = "trip_history"
     const val WELCOME_SEEN = "welcome_seen"
     const val WELCOME_STEP = "welcome_step"
@@ -405,7 +408,18 @@ class Preferences(context: Context) {
             // Arranca con el Diseño de fábrica (sus colores ya son los de fábrica; su fondo se baja cuando haya internet).
             // Quien actualiza no ve nada distinto.
             putString(PrefKeys.DESIGN, FACTORY_DESIGN.id)
-            FACTORY_DESIGN.wallpaper?.let { putString(PrefKeys.DESIGN_WALLPAPER, currentWallpaper(it)) }
+        }
+        if (!p.getBoolean(PrefKeys.VW_ONLY, false)) {
+            // Una sola vez: fuera los fondos (los de LiteDash, tu foto y los de cada página), los Diseños tuyos y los
+            // colores elegidos. Lo demás (acomodo, auto, tarjetas) se queda.
+            for (name in listOf("wallpaper.jpg", "wallpaper.id", "wallpaper.own.jpg", "wallpaper.own", "wallpaper.design")) File(context.filesDir, name).delete()
+            File(context.filesDir, "pages").deleteRecursively()
+            File(context.cacheDir, "wallpapers").deleteRecursively()
+            p.edit {
+                for (key in listOf(PrefKeys.ACCENT_COLOR, PrefKeys.CARD_COLOR, PrefKeys.DESIGN_UNDO, PrefKeys.DESIGN_WALLPAPER, PrefKeys.MY_DESIGNS, PrefKeys.WALLPAPER_DIM)) remove(key)
+                putString(PrefKeys.DESIGN, FACTORY_DESIGN.id)
+                putBoolean(PrefKeys.VW_ONLY, true)
+            }
         }
     }
 
@@ -452,33 +466,9 @@ class Preferences(context: Context) {
     /** Cómo se pinta el auto 3D: color, acabado y brillo. */
     val carPaint get() = CarPaint(carColor, paintFinish, paintGloss)
 
-    // El color de la interfaz; null = el natural (ámbar, con lo principal en blanco o negro).
-    private var _accent by mutableStateOf(if (p.contains(PrefKeys.ACCENT_COLOR)) p.getInt(PrefKeys.ACCENT_COLOR, 0) else null)
-    var accentColor: Color?
-        get() = _accent?.let { Color(it) }
-        set(v) {
-            _accent = v?.toArgb()
-            p.edit { if (v == null) remove(PrefKeys.ACCENT_COLOR) else putInt(PrefKeys.ACCENT_COLOR, v.toArgb()) }
-        }
-
-    /** Mientras se arrastra el selector: la interfaz cambia en vivo y se guarda al soltar ([accentColor]). */
-    fun previewAccent(v: Color) {
-        _accent = v.toArgb()
-    }
-
-    // El color de las tarjetas de toda la app; null = el del tema.
-    private var _card by mutableStateOf(if (p.contains(PrefKeys.CARD_COLOR)) p.getInt(PrefKeys.CARD_COLOR, 0) else null)
-    var cardColor: Color?
-        get() = _card?.let { Color(it) }
-        set(v) {
-            _card = v?.toArgb()
-            p.edit { if (v == null) remove(PrefKeys.CARD_COLOR) else putInt(PrefKeys.CARD_COLOR, v.toArgb()) }
-        }
-
-    /** Mientras se arrastra el selector: las tarjetas cambian en vivo y se guarda al soltar ([cardColor]). */
-    fun previewCardColor(v: Color) {
-        _card = v.toArgb()
-    }
+    /** Los colores son siempre los de Volkswagen: no hay realce ni tarjetas de otro color (null = los del tema). */
+    val accentColor: Color? get() = null
+    val cardColor: Color? get() = null
 
     /** Lisas o de vidrio (lo de fábrica). */
     var cardStyle by mapped(PrefKeys.CARD_STYLE, CardStyle::fromStored) { it.stored }
@@ -499,33 +489,14 @@ class Preferences(context: Context) {
         _cardOpacity = v
     }
 
-    // Oscurecer el fondo (tu imagen en el inicio); se arrastra en vivo y se guarda al soltar.
-    private var _wallpaperDim by mutableFloatStateOf(p.getFloat(PrefKeys.WALLPAPER_DIM, DEFAULT_WALLPAPER_DIM).coerceIn(0f, MAX_WALLPAPER_DIM))
-    var wallpaperDim: Float
-        get() = _wallpaperDim
-        set(v) {
-            _wallpaperDim = v
-            p.edit { putFloat(PrefKeys.WALLPAPER_DIM, v) }
-        }
-
-    fun previewWallpaperDim(v: Float) {
-        _wallpaperDim = v
-    }
+    /** Sin fondos de imagen no hay qué oscurecer: queda en su valor de fábrica. */
+    val wallpaperDim: Float get() = DEFAULT_WALLPAPER_DIM
 
     /** Id del auto del catálogo que se muestra; null = el sedán genérico. */
     var carModel by string(PrefKeys.CAR_MODEL)
 
     /** El último Diseño que se aplicó ([Design.id]); null = ninguno (quien ya tenía LiteDash antes de los Diseños). */
     var design by string(PrefKeys.DESIGN)
-
-    /** Lo de antes del último Diseño, para «Deshacer» ([DesignUndo]); null = no hay qué deshacer. */
-    var designUndo by string(PrefKeys.DESIGN_UNDO)
-
-    /** El fondo de LiteDash de un Diseño que espera internet para bajarse (solo una vez); null = ninguno. */
-    var designWallpaper by string(PrefKeys.DESIGN_WALLPAPER)
-
-    /** Los Diseños que guardaste ([MyDesign], en JSON); null = ninguno. */
-    var myDesigns by string(PrefKeys.MY_DESIGNS)
 
     /** Guardar cada viaje terminado (distancia y tiempo, sin lugares) para verlo en LiteDash Connect. */
     var tripHistory by bool(PrefKeys.TRIP_HISTORY, true)

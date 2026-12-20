@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.irvingguerra.litedash.core.ui.Button
 import com.irvingguerra.litedash.core.ui.Card
+import com.irvingguerra.litedash.core.ui.Segmented
 import com.irvingguerra.litedash.core.ui.Label
 import com.irvingguerra.litedash.core.ui.LocalColors
 import com.irvingguerra.litedash.core.ui.Radius
@@ -157,7 +158,7 @@ fun Welcome(d: Dependencies, revision: Int, onFinish: (catalog: Boolean) -> Unit
                 // Si el sistema va en otro idioma que la app (aún sin su paquete), se elige aquí sin buscarlo en Ajustes.
                 val system = remember { systemLanguages().firstOrNull() }
                 if (step == 0 && (language || system != currentLocale().language)) {
-                    TextLink(stringResource(if (language) R.string.welcome_design_title else R.string.language)) { language = !language }
+                    TextLink(stringResource(if (language) R.string.welcome_theme_title else R.string.language)) { language = !language }
                 }
                 TextLink(stringResource(R.string.not_now)) { release(); onFinish(false) }
             }
@@ -168,8 +169,8 @@ fun Welcome(d: Dependencies, revision: Int, onFinish: (catalog: Boolean) -> Unit
                         LanguageSettings(prefs)
                     }
                     step == 0 -> {
-                        Titles(stringResource(R.string.welcome_design_title), stringResource(R.string.welcome_design), short)
-                        DesignStep(d, Modifier.weight(1f))
+                        Titles(stringResource(R.string.welcome_theme_title), stringResource(R.string.welcome_theme), short)
+                        ThemeStep(prefs)
                     }
                     else -> Column(Modifier.verticalScroll(rememberScrollState())) {
                         if (step == 1) {
@@ -220,56 +221,10 @@ private fun Titles(title: String, text: String?, short: Boolean) {
     Spacer(Modifier.height(if (short) 10.dp else 20.dp))
 }
 
-/** El hueco entre las tarjetas de los Diseños, lo que mide su nombre (con su espacio arriba) y lo más chica que se deja una. */
-private val DESIGN_GAP = 12.dp
-private val DESIGN_NAME = 30.dp
-private val DESIGN_MIN = 120.dp
-
-/**
- * Paso 1: los 5 Diseños, el puesto marcado (Grafito de fábrica). Tocar uno lo aplica a la página como en el panel
- * Diseños, sin su aviso de «Deshacer» (aquí basta con tocar otro). Se elige cuántos van por fila (2, 3 o los 5; los de
- * la última fila, centrados) para que quepan todos sin desplazar y lo más grandes posible; en pantallas muy bajas, una
- * fila que se desliza.
- */
+/** Paso 1: el tema, con los colores de Volkswagen (el Diseño EV ya va puesto de fábrica). */
 @Composable
-private fun DesignStep(d: Dependencies, modifier: Modifier) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val grid = d.dashboard.grid ?: return
-    val current = d.prefs.design
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val (columns, width) = designFit(maxWidth, maxHeight, grid.columns.toFloat() / grid.rows)
-        FlowRow(
-            if (columns == DESIGNS.size) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(DESIGN_GAP, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(DESIGN_GAP),
-            maxItemsInEachRow = columns,
-        ) {
-            for (design in DESIGNS) {
-                DesignCard(design, grid, d.dashboard, design.id == current, changed = false, Modifier.width(width), brief = true) {
-                    if (d.prefs.design != design.id) {
-                        // Instalación nueva: el tema del Diseño tal cual (aquí se van probando varios).
-                        applyDesign(d, context, scope, design, dark = design.theme == ThemeMode.DARK, keepSun = false)
-                        DesignNotice.hide()
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Cuántos Diseños por fila y de qué ancho para que quepan todos en [w]×[h] lo más grandes posible ([ratio] = ancho/alto). */
-private fun designFit(w: Dp, h: Dp, ratio: Float): Pair<Int, Dp> {
-    val pad = BRIEF_PADDING * 2
-    val (columns, width) = listOf(2, 3, DESIGNS.size).map { columns ->
-        val rows = (DESIGNS.size + columns - 1) / columns
-        val byWidth = (w - DESIGN_GAP * (columns - 1)) / columns
-        val byHeight = ((h - DESIGN_GAP * (rows - 1)) / rows - pad - DESIGN_NAME) * ratio + pad
-        columns to minOf(byWidth, byHeight)
-    }.maxBy { it.second.value }
-    // Si ni así salen de buen tamaño (pantalla muy baja), todos en una fila del alto que hay, que se desliza.
-    return if (width >= DESIGN_MIN) columns to width
-    else DESIGNS.size to ((h - pad - DESIGN_NAME) * ratio + pad).coerceAtLeast(DESIGN_MIN)
+private fun ThemeStep(prefs: Preferences) {
+    Segmented(ThemeOptions.map { (mode, text) -> mode to stringResource(text) }, prefs.theme, { prefs.theme = it })
 }
 
 /** Desde este ancho los pasos 2 y 3 van en dos columnas. */

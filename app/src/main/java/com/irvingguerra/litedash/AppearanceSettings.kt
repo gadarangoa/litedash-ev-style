@@ -85,9 +85,9 @@ internal fun openLanguageSettings() = selectTab(APPEARANCE_TABS, AppearanceTab.L
 internal fun openInterfaceSettings() = selectTab(APPEARANCE_TABS, AppearanceTab.INTERFACE.ordinal)
 
 @Composable
-internal fun Appearance(d: Dependencies, revision: Int, onEdit: () -> Unit, onTemplates: () -> Unit, onDesigns: () -> Unit, onAddTile: () -> Unit) {
+internal fun Appearance(d: Dependencies, revision: Int, onEdit: () -> Unit, onTemplates: () -> Unit, onAddTile: () -> Unit) {
     when (AppearanceTab.entries[tabs(AppearanceTab.entries.map { it.title }, APPEARANCE_TABS).coerceAtMost(AppearanceTab.entries.lastIndex)]) {
-        AppearanceTab.HOME -> HomeSettings(d, revision, onEdit, onTemplates, onDesigns, onAddTile)
+        AppearanceTab.HOME -> HomeSettings(d, revision, onEdit, onTemplates, onAddTile)
         AppearanceTab.LANGUAGE_UNITS -> {
             // Unidades arriba: miden siempre lo mismo y así no quedan hasta abajo de la lista de idiomas, que crece.
             SettingsCard(stringResource(R.string.units_title)) { UnitsSettings(d.prefs) }
@@ -113,29 +113,6 @@ private fun InterfaceSettings(prefs: Preferences) {
     }
 }
 
-/** Los colores rápidos de la interfaz (vivos, para verse sobre oscuro); el claro los oscurece un poco. */
-private val ACCENTS = listOf(
-    Brand.Amber, Color(0xFFFF453A), Color(0xFFFF7A1A), Color(0xFF30D158),
-    Color(0xFF2BD4E8), Color(0xFF0A84FF), Color(0xFFBF5AF2), Color(0xFFFF4F9A),
-)
-
-/** El color de la interfaz: el de fábrica, los rápidos o uno libre. */
-@Composable
-private fun AccentSettings(prefs: Preferences) {
-    val c = LocalColors.current
-    val factory = stringResource(R.string.factory_look)
-    // De fábrica: mitad blanco (o negro) y mitad ámbar.
-    val split = if (c.dark) DarkColors else LightColors
-    val leading = @Composable {
-        Swatch(
-            prefs.accentColor == null,
-            halves(split.primary, split.accent),
-            Modifier.semantics { contentDescription = factory },
-        ) { prefs.accentColor = null }
-    }
-    ColorPicker(prefs.accentColor ?: Color.Unspecified, prefs::previewAccent, ACCENTS, leading, startClosed = true) { prefs.accentColor = it }
-}
-
 /** Lo que dice la tarjeta de muestra (una hora: se lee igual en cualquier idioma). */
 private const val SAMPLE_TIME = "12:45"
 
@@ -148,19 +125,9 @@ internal val CARD_COLORS = listOf(
     Color(0xFFB89B6A), Color(0xFFD9601A), Color(0xFFB3243C), Color(0xFF7A3FE0),
 )
 
-/** Combinaciones listas de un toque: el color de las tarjetas y el de la interfaz que le va. */
-private val CARD_THEMES = listOf(
-    Color(0xFF1F4FD8) to Color(0xFF2BD4E8),
-    Color(0xFF1E8E4E) to Color(0xFF9BE15D),
-    Color(0xFFB3243C) to Color(0xFFFF7A8A),
-    Color(0xFFD9601A) to Color(0xFFFFC857),
-    Color(0xFF7A3FE0) to Color(0xFFFF4F9A),
-    Color(0xFFB89B6A) to Color(0xFFFF7A1A),
-)
-
 /**
- * Las tarjetas de toda la app: una muestra sobre tu fondo, lisas o de vidrio, cuánto se ven y qué tan grueso es el
- * vidrio, combinaciones listas y su color. Lo que se elige se ve al momento también aquí: Ajustes lleva la misma piel.
+ * Las tarjetas de toda la app: una muestra, lisas o de vidrio, cuánto se ven y qué tan grueso es el vidrio. Los colores
+ * son siempre los de Volkswagen (no se eligen). Lo que se elige se ve al momento también aquí: Ajustes lleva la misma piel.
  */
 @Composable
 private fun CardSettings(prefs: Preferences) {
@@ -202,41 +169,7 @@ private fun CardSettings(prefs: Preferences) {
             { prefs.glassDepth = it },
         )
     }
-    Label(stringResource(R.string.cards_themes), Typography.label, c.textMuted)
-    val themeLabel = stringResource(R.string.factory_look)
-    val otherLabel = stringResource(R.string.other_color)
-    val matched = prefs.cardColor == null && prefs.accentColor == null || CARD_THEMES.any { (card, accent) -> prefs.cardColor == card && prefs.accentColor == accent }
-    // Los colores sueltos van abajo y cerrados: se abren al tocar la paleta (el último círculo).
-    var custom by rememberSaveable { mutableStateOf(false) }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // El de fábrica: grafito con el ámbar.
-        val natural = if (c.dark) DarkColors else LightColors
-        Swatch(prefs.cardColor == null && prefs.accentColor == null, halves(natural.surface, natural.accent), Modifier.semantics { contentDescription = themeLabel }) {
-            prefs.cardColor = null
-            prefs.accentColor = null
-        }
-        for ((card, accent) in CARD_THEMES) {
-            Swatch(prefs.cardColor == card && prefs.accentColor == accent, halves(cardTone(card, c.dark), accent)) {
-                prefs.cardColor = card
-                prefs.accentColor = accent
-            }
-        }
-        Swatch(custom || !matched, Brush.sweepGradient(RAINBOW), Modifier.semantics { contentDescription = otherLabel }) { custom = !custom }
-    }
-    if (custom) {
-        Label(stringResource(R.string.cards_title), Typography.label, c.textMuted)
-        val leading = @Composable {
-            Swatch(prefs.cardColor == null, SolidColor(if (c.dark) DarkColors.surface else LightColors.surface), Modifier.semantics { contentDescription = themeLabel }) { prefs.cardColor = null }
-        }
-        ColorPicker(prefs.cardColor ?: Color.Unspecified, prefs::previewCardColor, CARD_COLORS, leading, startClosed = true) { prefs.cardColor = it }
-        Label(stringResource(R.string.accent_title), Typography.label, c.textMuted)
-        AccentSettings(prefs)
-        Label(stringResource(R.string.accent_help), Typography.small, c.textMuted)
-    }
 }
-
-/** Un círculo partido en dos colores (una combinación: tarjetas e interfaz). */
-private fun halves(a: Color, b: Color) = Brush.linearGradient(0f to a, 0.5f to a, 0.5f to b, 1f to b)
 
 /**
  * Tema y brillo: el tema, el brillo y, solo si alguno de los dos va por día y noche, cuándo es de noche (si no, no
@@ -323,13 +256,12 @@ private fun UnitsSettings(prefs: Preferences) {
 }
 
 /**
- * Inicio: el Diseño, acomodo (acomodar, plantillas y agregar widgets), el fondo de la página que se ve, la animación de
+ * Inicio: acomodo (acomodar, plantillas y agregar widgets), el fondo de la página que se ve, la animación de
  * entrada, tu nombre, el modo estacionado y hacerlo tu pantalla de inicio.
  */
 @Composable
-private fun HomeSettings(d: Dependencies, revision: Int, onEdit: () -> Unit, onTemplates: () -> Unit, onDesigns: () -> Unit, onAddTile: () -> Unit) {
+private fun HomeSettings(d: Dependencies, revision: Int, onEdit: () -> Unit, onTemplates: () -> Unit, onAddTile: () -> Unit) {
     val prefs = d.prefs
-    DesignSettingsCard(d, onDesigns)
     SettingsCard(stringResource(R.string.layout), stringResource(R.string.arrange_help)) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(stringResource(R.string.arrange), onEdit, primary = true)
