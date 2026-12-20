@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car3d_door_fl">Driver door</string>
+    <string name="car3d_door_fr">Passenger door</string>
+    <string name="car3d_door_rl">Rear left</string>
+    <string name="car3d_door_rr">Rear right</string>
+    <string name="car3d_hood">Hood</string>
+    <string name="car3d_trunk">Trunk</string>
+    <string name="car3d_close_all">Close all</string>
+    <string name="car3d_demo">Demo: open and close the parts</string>
+</resources>

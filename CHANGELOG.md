@@ -7,6 +7,9 @@ Todos los cambios que nota quien usa LiteDash. Formato
 ## [Sin publicar]
 
 ### Nuevo
+- **El Gol en 3D con puertas que abren:** al tocar el auto se ve el modelo 3D real (gira con el dedo). Las cuatro
+  puertas, el capó y el maletero abren y cierran con los botones de demo, y bajo el capó se ven la tapa del motor, el
+  filtro de aire, el radiador y la batería. Más adelante las señales del auto moverán las piezas solas.
 - **Solo para el Gol, con los colores de Volkswagen:** los temas claro y oscuro usan el azul VW, el blanco y el cian de
   la línea eléctrica. Queda un único Diseño, EV, y se quitan los fondos de pantalla (los de LiteDash, tu foto y los de
   cada página), la galería de Diseños, Mis Diseños y los colores propios de tarjetas e interfaz. El fondo de una página

@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
@@ -37,6 +39,9 @@ import com.irvingguerra.litedash.feature.car.CarTile
 import com.irvingguerra.litedash.feature.car.CarTurntable
 import com.irvingguerra.litedash.feature.car.CatalogEntry
 import com.irvingguerra.litedash.feature.car.WheelSpots
+import com.irvingguerra.litedash.feature.car3d.Car3dView
+import com.irvingguerra.litedash.feature.car3d.DemoOpenings
+import com.irvingguerra.litedash.feature.car3d.OpeningsDemoBar
 import com.irvingguerra.litedash.feature.dashboard.Tile
 import com.irvingguerra.litedash.feature.dashboard.TileTypes
 
@@ -148,8 +153,21 @@ fun CarOnly(
                     }
                 },
         ) {
-            HeroTile(d, tile, pkg, onClick = onTap, onReady = onReady)
+            if (tile.type == TileTypes.CAR) Car3dDemo(d, onReady) else HeroTile(d, tile, pkg, onClick = onTap, onReady = onReady)
         }
+    }
+}
+
+/**
+ * El auto en grande es el modelo 3D con puertas, capó y maletero que abren. Por ahora los
+ * botones de demo los abren; las señales del auto llegarán por otro [OpeningsSource].
+ */
+@Composable
+private fun Car3dDemo(d: Dependencies, onReady: () -> Unit) {
+    val demo = remember { DemoOpenings() }
+    Box(Modifier.fillMaxSize()) {
+        Car3dView(demo, d.prefs.carColor, Modifier.fillMaxSize(), onReady)
+        OpeningsDemoBar(demo, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
     }
 }
 
